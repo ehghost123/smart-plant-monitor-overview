@@ -31,7 +31,7 @@ Three pots, one shared room-environment sensor group.
 - **Monitoring continues with the screen off.** The button turns the display off, not the
   device.
 
----
+----
 
 ## Hardware
 
