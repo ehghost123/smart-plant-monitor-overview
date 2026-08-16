@@ -24,7 +24,7 @@ Three pots, one shared room-environment sensor group.
 - **Shared light, temperature and humidity** for the room.
 - **Per-pot care profile** chosen from 11 plant families, saved to flash so it survives a
   reboot.
-- **State per plant** — Collecting / Good / Warning / Critical / Error — with an
+- **State per plant**: Collecting / Good / Warning / Critical / Error, with an
   explainable reason code, never a bare colour.
 - **Predictive warnings** from recent trends: *likely to need water soon*, *moisture
   dropping steadily*, *trending toward overwatering*, *not enough daily light today*.
@@ -37,7 +37,7 @@ Three pots, one shared room-environment sensor group.
 
 | Part | Role | Interface |
 |---|---|---|
-| ESP32 DevKit C V4 | MCU | — |
+| ESP32 DevKit C V4 | MCU | n/a |
 | 3× capacitive soil moisture V1.2 | one per pot | ADC |
 | BH1750 | ambient light | I2C |
 | DHT22 | temperature + humidity | 1-wire |
@@ -45,7 +45,7 @@ Three pots, one shared room-environment sensor group.
 | XPT2046 | touch controller | SPI |
 | Momentary button | screen off / restart | GPIO |
 
-Powered over USB-C. The enclosure is a parametric OpenSCAD model — a two-shell printable
+Powered over USB-C. The enclosure is a parametric OpenSCAD model, a two-shell printable
 case built around the actual assembled electronics rather than a generic box, with the
 perfboard standoffs, moisture-cable exit slots, sensor vent grille and port cutouts all
 placed from the real build.
@@ -74,7 +74,7 @@ dirty flag, history snapshot every 60 s. Nothing blocks, so touch stays responsi
 
 Moisture state is **not** decided from an instant reading.
 
-An early version classified straight from the current sample, and it flickered — a probe
+An early version classified straight from the current sample, and it flickered. A probe
 nudged in the soil, or a single noisy ADC read, would flip a plant between Good and
 Warning and back. Classification was split in two:
 
@@ -90,9 +90,9 @@ to the same state field can never disagree about who wins.
 
 Cheap capacitive probes give calibrated *relative* moisture, not species-level plant
 physiology. A database of individual species would have implied a precision the hardware
-cannot deliver. Instead there are 10 real care families — succulent, balanced houseplant,
+cannot deliver. Instead there are 10 real care families: succulent, balanced houseplant,
 moisture-loving tropical, low-light drought-tolerant, culinary herb, orchid, flowering
-houseplant, indoor palm, citrus, carnivorous — plus an explicit *Generic* fallback for
+houseplant, indoor palm, citrus and carnivorous, plus an explicit *Generic* fallback for
 "none of these".
 
 Changing a pot's family resets that pot's history and predictive state, because snapshots
@@ -103,11 +103,11 @@ new ones.
 
 Three screens:
 
-- **Face** (default) — the selected plant, a mood face, and a short state label in a
+- **Face** (default): the selected plant, a mood face, and a short state label in a
   tinted pill badge.
-- **Detail** — moisture, light, temperature, humidity and rolling 24 h light status, each
+- **Detail**: moisture, light, temperature, humidity and rolling 24 h light status, each
   row colour-coded with a plain-language hint. Auto-returns to face mode on idle.
-- **Family picker** — long-press the face circle for ~0.8 s; all 11 families on one
+- **Family picker**: long-press the face circle for ~0.8 s; all 11 families on one
   screen, tap to apply immediately.
 
 Gestures are classified from raw touch: tap, swipe to change plant, and long-press with a
@@ -129,7 +129,7 @@ debounce actually suppresses flicker.
 
 **Deliberately excluded:** irrigation actuation, nutrient sensing, disease or biological
 diagnosis, required cloud connectivity, and heavy ML models. The predictive layer is a
-trend and slope model over a 60-sample ring buffer — small enough to explain in a
+trend and slope model over a 60-sample ring buffer, small enough to explain in a
 sentence, which is the point.
 
 ---
